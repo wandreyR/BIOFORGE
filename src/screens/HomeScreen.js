@@ -215,6 +215,10 @@ export default function HomeScreen({ onLogout }) {
           );
         })}
       </View>
+      
+      {/* ASSINATURA DO DESENVOLVEDOR */}
+      <Text style={styles.assinatura}>Desenvolvido por Wandrey Rodrigues Ferreira 62-992480640</Text>
+      
     </ScrollView>
   );
 
@@ -223,9 +227,11 @@ export default function HomeScreen({ onLogout }) {
     return (
       <View style={{flex: 1}}>
         <View style={styles.headerSimples}>
-          <TouchableOpacity onPress={voltarHome} style={styles.btnVoltar}><Text style={styles.btnVoltarTxt}>⬅ Voltar</Text></TouchableOpacity>
+          <TouchableOpacity onPress={voltarHome} style={styles.btnVoltar}>
+            <Text style={styles.btnVoltarTxt}>⬅ Voltar</Text>
+          </TouchableOpacity>
           <Text style={styles.titleGrupo}>{getIconeEspecie(especieSelecionada)} {especieSelecionada}s</Text>
-          <View style={{width: 60}} />
+          <View style={{width: 80}} />
         </View>
         <TextInput style={styles.searchBar} placeholder="🔍 Buscar no grupo..." value={busca} onChangeText={setBusca} />
         <FlatList
@@ -264,9 +270,11 @@ export default function HomeScreen({ onLogout }) {
   const renderMassa = () => (
     <View style={{flex: 1}}>
       <View style={styles.headerSimples}>
-        <TouchableOpacity onPress={voltarHome} style={styles.btnVoltar}><Text style={styles.btnVoltarTxt}>⬅ Cancelar</Text></TouchableOpacity>
+        <TouchableOpacity onPress={voltarHome} style={styles.btnVoltar}>
+          <Text style={styles.btnVoltarTxt}>⬅ Cancelar</Text>
+        </TouchableOpacity>
         <Text style={styles.titleGrupo}>Selecionar Animais</Text>
-        <View style={{width: 60}} />
+        <View style={{width: 80}} />
       </View>
       <View style={styles.linhaBotoesSelecao}>
         <TouchableOpacity style={styles.btnPequeno} onPress={selecionarTodos}>
@@ -304,7 +312,6 @@ export default function HomeScreen({ onLogout }) {
       {telaAtual === 'GRUPO' && renderGrupo()}
       {telaAtual === 'MASSA' && renderMassa()}
 
-      {/* MODAL DETALHES */}
       <Modal visible={modalDetalhes} animationType="slide">
         <View style={styles.modalContent}>
           {animalSelecionado && (
@@ -315,8 +322,12 @@ export default function HomeScreen({ onLogout }) {
                           <Text style={styles.sectionTitle}>Editar Data</Text>
                           <TextInput style={styles.input} value={novaDataEditada} onChangeText={setNovaDataEditada} keyboardType="numeric" />
                           <View style={{flexDirection: 'row', gap: 10}}>
-                              <TouchableOpacity style={[styles.btn, {backgroundColor: '#757575', flex: 1}]} onPress={() => setModalEdicaoData(false)}><Text style={styles.btnText}>Sair</Text></TouchableOpacity>
-                              <TouchableOpacity style={[styles.btn, {backgroundColor: '#1B5E20', flex: 1}]} onPress={salvarNovaData}><Text style={styles.btnText}>Salvar</Text></TouchableOpacity>
+                              <TouchableOpacity style={[styles.btnSecundario, {flex: 1}]} onPress={() => setModalEdicaoData(false)}>
+                                <Text style={styles.btnSecundarioTxt}>Sair</Text>
+                              </TouchableOpacity>
+                              <TouchableOpacity style={[styles.btn, {backgroundColor: '#1B5E20', flex: 1}]} onPress={salvarNovaData}>
+                                <Text style={styles.btnText}>Salvar</Text>
+                              </TouchableOpacity>
                           </View>
                       </View>
                   </View>
@@ -357,15 +368,14 @@ export default function HomeScreen({ onLogout }) {
                   </View>
                 ))}
               </ScrollView>
-              <TouchableOpacity style={[styles.btn, {backgroundColor: '#757575', marginTop: 10, marginBottom: 20}]} onPress={() => setModalDetalhes(false)}>
-                <Text style={styles.btnText}>Voltar</Text>
+              <TouchableOpacity style={[styles.btnSecundario, {marginTop: 10, marginBottom: 20}]} onPress={() => setModalDetalhes(false)}>
+                <Text style={styles.btnSecundarioTxt}>Voltar</Text>
               </TouchableOpacity>
             </>
           )}
         </View>
       </Modal>
 
-      {/* MODAL VACINA MASSA */}
       <Modal visible={modalVacinaMassa} transparent animationType="slide">
         <View style={styles.centeredView}>
           <View style={styles.modalAlerta}>
@@ -373,14 +383,17 @@ export default function HomeScreen({ onLogout }) {
             <TextInput style={styles.input} placeholder="Ex: Aftosa..." value={nomeVacina} onChangeText={setNomeVacina} />
             <TextInput style={styles.input} placeholder="Validade (em dias)" value={validadeDias} onChangeText={setValidadeDias} keyboardType="numeric" />
             <View style={{flexDirection: 'row', gap: 10, marginTop: 10}}>
-              <TouchableOpacity style={[styles.btn, {backgroundColor: '#757575', flex: 1}]} onPress={() => setModalVacinaMassa(false)}><Text style={styles.btnText}>Cancelar</Text></TouchableOpacity>
-              <TouchableOpacity style={[styles.btn, {backgroundColor: '#1B5E20', flex: 1}]} onPress={aplicarVacinaMassa}><Text style={styles.btnText}>Confirmar</Text></TouchableOpacity>
+              <TouchableOpacity style={[styles.btnSecundario, {flex: 1}]} onPress={() => setModalVacinaMassa(false)}>
+                <Text style={styles.btnSecundarioTxt}>Cancelar</Text>
+              </TouchableOpacity>
+              <TouchableOpacity style={[styles.btn, {backgroundColor: '#1B5E20', flex: 1}]} onPress={aplicarVacinaMassa}>
+                <Text style={styles.btnText}>Confirmar</Text>
+              </TouchableOpacity>
             </View>
           </View>
         </View>
       </Modal>
 
-      {/* MODAL CADASTRO */}
       <Modal visible={modalCadastro} animationType="fade">
         <View style={styles.modalContent}>
           <Text style={styles.modalTitle}>{idAnimalEditando ? "Editar Cadastro" : "Novo Cadastro"}</Text>
@@ -394,8 +407,12 @@ export default function HomeScreen({ onLogout }) {
           </View>
           <TextInput style={styles.input} placeholder="Nome / Identificação" value={nome} onChangeText={setNome} />
           <TextInput style={styles.input} placeholder="Nasc. (DD/MM/AAAA)" value={nascimento} onChangeText={mascaraData} keyboardType="numeric" maxLength={10} />
-          <TouchableOpacity style={[styles.btn, {backgroundColor: '#1B5E20'}]} onPress={salvarAnimal}><Text style={styles.btnText}>Salvar Dados</Text></TouchableOpacity>
-          <TouchableOpacity style={[styles.btn, {backgroundColor: '#757575', marginTop: 10, marginBottom: 20}]} onPress={() => setModalCadastro(false)}><Text style={styles.btnText}>Cancelar</Text></TouchableOpacity>
+          <TouchableOpacity style={[styles.btn, {backgroundColor: '#1B5E20'}]} onPress={salvarAnimal}>
+            <Text style={styles.btnText}>Salvar Dados</Text>
+          </TouchableOpacity>
+          <TouchableOpacity style={[styles.btnSecundario, {marginTop: 10, marginBottom: 20}]} onPress={() => setModalCadastro(false)}>
+            <Text style={styles.btnSecundarioTxt}>Cancelar</Text>
+          </TouchableOpacity>
         </View>
       </Modal>
     </View>
@@ -417,9 +434,13 @@ const styles = StyleSheet.create({
   nomeCategoria: { fontSize: 24, fontWeight: 'bold', color: '#333', flex: 1 },
   badgeQtd: { backgroundColor: '#F0F2F5', paddingHorizontal: 14, paddingVertical: 8, borderRadius: 20 },
   badgeQtdTxt: { color: '#555', fontWeight: 'bold', fontSize: 14 },
+  
+  // ESTILO DA ASSINATURA
+  assinatura: { textAlign: 'center', color: '#999', fontSize: 14, marginTop: 40, marginBottom: 10 },
+
   headerSimples: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 20 },
-  btnVoltar: { padding: 12, backgroundColor: '#FFF', borderRadius: 8, elevation: 1 },
-  btnVoltarTxt: { color: '#333', fontWeight: 'bold', fontSize: 16 },
+  btnVoltar: { padding: 12, backgroundColor: '#E8F5E9', borderRadius: 8, elevation: 1, borderWidth: 1, borderColor: '#1B5E20', borderStyle: 'dashed' },
+  btnVoltarTxt: { color: '#1B5E20', fontWeight: 'bold', fontSize: 16 },
   titleGrupo: { fontSize: 26, fontWeight: 'bold', color: '#1B5E20' },
   searchBar: { backgroundColor: '#FFF', padding: 16, borderRadius: 10, marginBottom: 15, elevation: 2, fontSize: 18 },
   linhaBotoesSelecao: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 15 },
@@ -435,6 +456,8 @@ const styles = StyleSheet.create({
   input: { backgroundColor: '#F0F2F5', padding: 18, borderRadius: 10, marginBottom: 15, borderWidth: 1, borderColor: '#DDD', fontSize: 18 },
   btn: { padding: 18, borderRadius: 10, alignItems: 'center' },
   btnText: { color: '#FFF', fontWeight: 'bold', fontSize: 18 },
+  btnSecundario: { padding: 18, borderRadius: 10, alignItems: 'center', backgroundColor: '#E8F5E9', borderWidth: 1, borderColor: '#1B5E20', borderStyle: 'dashed' },
+  btnSecundarioTxt: { color: '#1B5E20', fontWeight: 'bold', fontSize: 18 },
   histItem: { paddingVertical: 15, borderBottomWidth: 1, borderBottomColor: '#EEE', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   centeredView: { flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: 'rgba(0,0,0,0.6)' },
   modalAlerta: { width: '90%', backgroundColor: 'white', borderRadius: 20, padding: 25 },

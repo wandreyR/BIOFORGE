@@ -33,7 +33,8 @@ export default function App() {
       {autenticado ? (
         <HomeScreen onLogout={handleLogout} />
       ) : (
-        <LoginScreen onLogin={handleLogin} />
+        // AQUI ESTAVA O ERRO! Trocado de onLogin para onLoginSuccess
+        <LoginScreen onLoginSuccess={handleLogin} />
       )}
     </View>
   );
